@@ -1,0 +1,16 @@
+{% extends "auth_base.html" %}
+{% block title %}Kirish | MedCare{% endblock %}
+{% block auth %}
+<a class="back" href="/">← Bosh sahifa</a>
+<h2>Xush kelibsiz</h2><p>Hisobingiz bilan tizimga kiring.</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Email<input type="email" name="email" required placeholder="name@clinic.uz"></label>
+  <label>Parol<input type="password" name="password" required placeholder="••••••••••"></label>
+  <div class="form-row"><label class="check"><input type="checkbox"> Meni eslab qol</label><a href="/forgot">Parolni unutdingizmi?</a></div>
+  <button class="primary full" type="submit">Kirish <b>→</b></button>
+</form>
+<a class="google" href="/google/login"><span>G</span> Google orqali kirish</a>
+<p class="auth-note">Hisobingiz yo‘qmi? <a href="/register">Ro‘yxatdan o‘ting</a></p>
+<div class="demo"><b>Demo:</b> admin@clinic.uz / Admin12345</div>
+{% endblock %}

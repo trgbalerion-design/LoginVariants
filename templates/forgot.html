@@ -1,0 +1,10 @@
+{% extends "auth_base.html" %}
+{% block title %}Parolni tiklash{% endblock %}
+{% block auth %}
+<a class="back" href="/login">← Kirishga qaytish</a><h2>Parolni tiklash</h2>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Email<input type="email" name="email" required></label>
+  <button class="primary full" type="submit">Havola yaratish <b>→</b></button>
+</form>
+{% endblock %}

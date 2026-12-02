@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block body %}
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-icon">+</span><span><strong>Med</strong>Care</span></a>
+  <nav>
+    <a href="#services">Xizmatlar</a>
+    <a href="#security">Xavfsizlik</a>
+    {% if user %}<a class="header-button" href="/dashboard">Kabinet</a>{% else %}<a class="header-button" href="/login">Tizimga kirish</a>{% endif %}
+  </nav>
+</header>
+<main>
+  <section class="landing">
+    <div class="landing-copy">
+      <p class="overline">RAQAMLI SALOMATLIK PLATFORMASI</p>
+      <h1>Bemorlar uchun<br><span>isbotlangan g‘amxo‘rlik.</span></h1>
+      <p>Shaxsiy tibbiy kartalar, aniq rollar va xavfsiz tibbiy ma’lumotlarga nazoratni bitta tizimda boshqaring.</p>
+      <div class="actions">
+        <a class="primary" href="{{ '/dashboard' if user else '/login' }}">Kabinetga kirish <b>→</b></a>
+        <a class="secondary" href="#services">Xizmatlarni ko‘rish</a>
+      </div>
+    </div>
+    <div class="landing-panel">
+      <div class="panel-header"><span>Bugungi yozuvlar</span><strong>Live</strong></div>
+      <div class="patient-card"><div class="avatar">MK</div><div><b>Malika Karimova</b><span>To‘liq tibbiy karta</span></div><em>Faol</em></div>
+      <div class="patient-card"><div class="avatar blue">JA</div><div><b>Javohir Aliyev</b><span>Yangi tahlil natijasi</span></div><em>Yangi</em></div>
+      <div class="security-chip"><i></i> RBAC + ABAC xavfsizlik faol</div>
+    </div>
+  </section>
+  <section class="feature-band" id="services">
+    <article><strong>4</strong><span>Foydalanuvchi roli</span></article>
+    <article><strong>24/7</strong><span>Xavfsiz tizim</span></article>
+    <article><strong>2FA</strong><span>TOTP himoyasi</span></article>
+    <article><strong>100%</strong><span>Server tekshiruvi</span></article>
+  </section>
+  <section class="services" id="security">
+    <p class="overline">XAVFSIZ VA SHAFFOF</p>
+    <h2>Har bir kartaga to‘g‘ri ruxsat.</h2>
+    <div class="service-grid">
+      <article><b>01</b><h3>Rolga asoslangan nazorat</h3><p>Bemor, shifokor, hamshira va registrator uchun alohida huquqlar.</p></article>
+      <article><b>02</b><h3>Sifatli identifikatsiya</h3><p>Parol, Google OAuth va TOTP ikki bosqichli autentifikatsiya.</p></article>
+      <article><b>03</b><h3>Audit va break-glass</h3><p>Har bir kirish va favqulodda kirish sababi alohida jurnalga yoziladi.</p></article>
+    </div>
+  </section>
+</main>
+{% endblock %}

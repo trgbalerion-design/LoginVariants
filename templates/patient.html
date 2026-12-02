@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Bemor kartasi | MedCare{% endblock %}
+{% block body %}
+<div class="dashboard-shell">
+  <aside><a class="brand" href="/"><span class="brand-icon">+</span><span><strong>Med</strong>Care</span></a><nav><a href="/dashboard">← Kabinetga qaytish</a></nav></aside>
+  <main class="dashboard-main">
+    <header class="dash-header"><div><p>Elektron tibbiy karta</p><h1>{{ patient.full_name }}</h1></div><div class="role-badge">KARTA #{{ patient.id }}</div></header>
+    <section class="card-detail">
+      <article><span>Bemorning ismi</span><strong>{{ patient.full_name }}</strong></article>
+      <article><span>Tug‘ilgan sana</span><strong>{{ patient.birth_date }}</strong></article>
+      <article><span>Dastlabki tashxis</span><strong>{{ patient.diagnosis }}</strong></article>
+      <article><span>Javobgar shifokor ID</span><strong>{{ patient.doctor_id or 'Biriktirilmagan' }}</strong></article>
+    </section>
+  </main>
+</div>
+{% endblock %}

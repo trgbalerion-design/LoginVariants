@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<main class="auth-layout">
+  <section class="auth-brand">
+    <a class="brand light" href="/"><span class="brand-icon">+</span><span><strong>Med</strong>Care</span></a>
+    <div><p class="overline">XAVFSIZ KLINIKA PORTALI</p><h1>Tibbiy ma’lumotlar.<br><span>Faqat ruxsat berilganlarga.</span></h1></div>
+  </section>
+  <section class="auth-card">{% block auth %}{% endblock %}</section>
+</main>
+{% endblock %}

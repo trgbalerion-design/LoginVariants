@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Kabinet | MedCare{% endblock %}
+{% block body %}
+<div class="dashboard-shell">
+  <aside>
+    <a class="brand" href="/"><span class="brand-icon">+</span><span><strong>Med</strong>Care</span></a>
+    <nav>
+      <a class="active" href="/dashboard">▦ Boshqaruv paneli</a>
+      <a href="#patients">♙ Bemorlar</a>
+      {% if user.role == 'admin' %}<a href="#users">♟ Foydalanuvchilar</a>{% endif %}
+      <a href="#audit">◷ Audit jurnali</a>
+    </nav>
+    <form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="logout">← Tizimdan chiqish</button></form>
+  </aside>
+  <main class="dashboard-main">
+    <header class="dash-header">
+      <div><p>Xush kelibsiz</p><h1>{{ user.name }}</h1></div>
+      <div class="role-badge">{{ user.role|upper }}</div>
+    </header>
+    <section class="dash-stats">
+      <article><span>Bemorlar</span><strong>{{ patients|length }}</strong><small>jami karta</small></article>
+      <article><span>Bugungi sessiya</span><strong>Faol</strong><small>30 daqiqa</small></article>
+      <article><span>Audit hodisalari</span><strong>{{ logs|length }}</strong><small>so‘nggi yozuvlar</small></article>
+    </section>
+    <section class="data-panel" id="patients">
+      <div class="panel-title"><div><p>Elektron kartalar</p><h2>Bemorlar ro‘yxati</h2></div><span>{{ patients|length }} ta</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Bemor</th><th>Tug‘ilgan sana</th><th>Diagnostika</th><th>Holat</th><th></th></tr></thead>
+      <tbody>{% for patient in patients %}
+        <tr><td><b>{{ patient.full_name }}</b><small>ID: {{ patient.id }}</small></td><td>{{ patient.birth_date }}</td><td>{{ patient.diagnosis }}</td><td><em>Faol</em></td><td><a href="/patient/{{ patient.id }}">Ochish →</a></td></tr>
+      {% else %}<tr><td colspan="5">Sizga biriktirilgan bemor kartasi yo‘q.</td></tr>{% endfor %}
+      </tbody></table></div>
+    </section>
+    {% if user.role == 'doctor' %}
+    <section class="break-glass">
+      <div><h3>Break-glass kirish</h3><p>Biriktirilmagan bemor kartasiga favqulodda kirish sababini yozing.</p></div>
+      <form method="post" action="/break-glass"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input name="reason" minlength="10" placeholder="Favqulodda sabab..." required><button type="submit">So‘rov yuborish</button></form>
+    </section>
+    {% endif %}
+    {% if user.role == 'admin' %}
+    <section class="data-panel" id="users"><div class="panel-title"><div><p>Boshqaruv</p><h2>Foydalanuvchilar</h2></div></div><div class="table-wrap"><table><thead><tr><th>Ism</th><th>Email</th><th>Rol</th></tr></thead><tbody>{% for item in users %}<tr><td>{{ item.name }}</td><td>{{ item.email }}</td><td><em>{{ item.role }}</em></td></tr>{% endfor %}</tbody></table></div></section>
+    {% endif %}
+    <section class="data-panel" id="audit"><div class="panel-title"><div><p>Monitoring</p><h2>So‘nggi audit hodisalari</h2></div></div><div class="audit-list">{% for log in logs %}<div><span>{{ log.created_at[:16].replace('T',' ') }}</span><b>{{ log.action }}</b><small>{{ log.details or '-' }}</small></div>{% endfor %}</div></section>
+  </main>
+</div>
+{% endblock %}

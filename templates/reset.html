@@ -1,0 +1,10 @@
+{% extends "auth_base.html" %}
+{% block title %}Yangi parol{% endblock %}
+{% block auth %}
+<h2>Yangi parol</h2>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Yangi parol<input type="password" name="password" minlength="10" required></label>
+  <button class="primary full" type="submit">Saqlash <b>→</b></button>
+</form>
+{% endblock %}

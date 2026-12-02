@@ -1,0 +1,14 @@
+{% extends "auth_base.html" %}
+{% block title %}Ro‘yxatdan o‘tish | MedCare{% endblock %}
+{% block auth %}
+<a class="back" href="/login">← Kirishga qaytish</a>
+<h2>Yangi hisob</h2><p>Amal qiladigan rolni tanlang.</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Ism familiya<input name="name" required></label>
+  <label>Email<input type="email" name="email" required></label>
+  <label>Rol<select name="role"><option value="patient">Bemor</option><option value="nurse">Hamshira</option><option value="doctor">Shifokor</option><option value="registrar">Registrator</option></select></label>
+  <label>Parol<input type="password" name="password" minlength="10" required></label>
+  <button class="primary full" type="submit">Hisob yaratish <b>→</b></button>
+</form>
+{% endblock %}

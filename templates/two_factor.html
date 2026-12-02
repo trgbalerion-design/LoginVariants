@@ -1,0 +1,11 @@
+{% extends "auth_base.html" %}
+{% block title %}TOTP tasdiqi{% endblock %}
+{% block auth %}
+<h2>Ikki bosqichli himoya</h2><p>Authenticator ilovasidagi 6 xonali kodni kiriting.</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Tasdiqlash kodi<input name="code" inputmode="numeric" maxlength="6" required></label>
+  <button class="primary full" type="submit">Tasdiqlash <b>→</b></button>
+</form>
+<div class="demo"><b>Demo TOTP maxfiy kaliti:</b><br>{{ user.totp_secret }}</div>
+{% endblock %}
